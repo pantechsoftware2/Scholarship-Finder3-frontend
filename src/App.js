@@ -14,13 +14,15 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const apiUrl = process.env.REACT_APP_API_URL || 'https://scholarship-finder3.vercel.app';
+
   const handleCalculate = async (profile) => {
     setLoading(true);
     setError(null);
 
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/api/calculate-scholarships`,
+        `${apiUrl}/api/calculate-scholarships`,
         {
           method: 'POST',
           headers: {
@@ -53,7 +55,12 @@ function App() {
       setScholarshipResults(result.data);
       setCurrentStage('results');
     } catch (err) {
-      setError(err.message || 'Failed to calculate scholarships.');
+      const msg = err.message || 'Failed to calculate scholarships.';
+      if (msg.includes('Failed to fetch') || msg.includes('NetworkError') || err.name === 'TypeError') {
+        setError('Cannot reach backend. Start the backend and ensure REACT_APP_API_URL is correct.');
+      } else {
+        setError(msg);
+      }
       console.error('Error:', err);
     } finally {
       setLoading(false);

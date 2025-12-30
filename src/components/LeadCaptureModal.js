@@ -41,7 +41,7 @@ function LeadCaptureModal({ scholarships, profile, onClose, onSuccess }) {
         scholarship_results: scholarships
       };
 
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+      const apiUrl = process.env.REACT_APP_API_URL || 'https://scholarship-finder3.vercel.app';
       const response = await fetch(`${apiUrl}/api/submit-lead`, {
         method: 'POST',
         headers: {
